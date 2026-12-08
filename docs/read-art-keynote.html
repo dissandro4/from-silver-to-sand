@@ -6,6 +6,47 @@
   <meta name="description" content="The Body, Image and Time · 36 pages">
   <title>ART · From Silver to Sand</title>
   <link rel="stylesheet" href="assets/site.css">
+  <style>
+    #main { padding-top: clamp(1.55rem, 3.8vw, 3.6rem); }
+    .folio-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; margin-bottom: 1.4rem; }
+    .folio-intro .page-head { margin: 0; }
+    .folio-intro h1 { font-size: clamp(3rem, 5.4vw, 5.2rem); }
+    .folio-intro .actions { margin-top: 0; gap: 1rem; }
+    .folio { --panel: #292923; --edge: #605d51; --text: #f7f1e6; --quiet: #d2c8b8; --control: #3d3b32; --highlight: #e3b58e;
+      padding: clamp(.65rem, 2vw, 1.35rem); background: var(--panel); color: var(--text); border: 1px solid #403d32; }
+    .folio[hidden], .folio [hidden] { display: none; }
+    .folio-top, .folio-tools, .folio-group { display: flex; align-items: center; gap: .5rem; }
+    .folio-top, .folio-tools { justify-content: space-between; flex-wrap: wrap; }
+    .folio-top { border-bottom: 1px solid var(--edge); padding-bottom: .7rem; }
+    .folio-title { margin-inline: .4rem; color: var(--quiet); font: .7rem/1.3 var(--sans); letter-spacing: .145em; text-transform: uppercase; }
+    .folio button { background: var(--control); border: 1px solid var(--edge); border-radius: .25rem; color: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .3rem .65rem; cursor: pointer; font-size: .8rem; }
+    .folio button:hover:not(:disabled) { background: #504a3e; }
+    .folio button[aria-pressed="true"] { border-color: #a69279; }
+    .folio button:focus-visible, .folio input:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+    .folio button:disabled { opacity: .36; cursor: default; }
+    .folio-stage { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: clamp(.3rem, 1.5vw, 1rem); align-items: center; }
+    .folio-stage > button { padding: 0; font-size: 1.45rem; }
+    .folio-viewport { display: flex; width: 100%; height: clamp(12rem, 50vw, min(63vh, 40rem)); min-height: 0; overflow: auto; touch-action: pan-y pinch-zoom; overscroll-behavior-inline: contain; }
+    .folio[data-zoomed] .folio-viewport { touch-action: auto; }
+    .folio-pages { margin: auto; flex: none; display: flex; background: #ede9df; box-shadow: 0 .5rem 1.5rem #1119; transform-style: preserve-3d; }
+    .folio-pages canvas { display: block; flex: none; }
+    .folio-pages canvas + canvas { border-left: 1px solid #3833293d; }
+    .folio-status { margin: auto; text-align: center; padding: .8rem; color: var(--quiet); font-size: .84rem; }
+    .folio-progress { display: block; width: 100%; margin: .3rem 0 .65rem; height: 1.6rem; padding: 0; accent-color: var(--highlight); cursor: pointer; }
+    .folio-tools { border-top: 1px solid var(--edge); padding-top: .7rem; font-size: .8rem; }
+    .folio-count { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .folio-zoom-value { min-width: 3.15rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .folio-keyboard { color: var(--quiet); }
+    .folio:fullscreen, .folio.folio-expanded { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: .4rem; width: 100%; height: 100%; padding: clamp(.6rem,2vw,1.5rem); }
+    .folio.folio-expanded { position: fixed; inset: 0; z-index: 10; }
+    .folio:fullscreen .folio-viewport, .folio.folio-expanded .folio-viewport { height: 100%; }
+    @media (max-width: 690px) {
+      .folio-stage { gap: .18rem; grid-template-columns: 2.15rem minmax(0, 1fr) 2.15rem; }
+      .folio-stage > button { min-width: 2.15rem; }
+      .folio-viewport { height: clamp(10rem, 53vw, 21rem); }
+      .folio-keyboard { display: none; }
+    }
+  </style>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -22,8 +63,223 @@
     </div>
   </header>
   <main class="wrap" id="main">
-    <header class="page-head pdf-head"><p class="index-label">Keynote edition</p><h1>ART</h1><p class="subtitle">The Body, Image and Time · 36 pages</p><a class="back" href="pdfs.html">← All PDFs</a></header><div class="actions"><a class="action" href="assets/pdfs/art-keynote.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a class="link" href="assets/pdfs/art-keynote.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
-        <iframe class="reader" loading="lazy" src="assets/pdfs/art-keynote.pdf" title="ART PDF"></iframe>
+    <div class="folio-intro">
+      <header class="page-head pdf-head"><p class="index-label">Keynote edition</p><h1>ART</h1><p class="subtitle">The Body, Image and Time · 36 pages</p><a class="back" href="pdfs.html">← All PDFs</a></header>
+      <div class="actions"><a class="action" href="assets/pdfs/art-keynote.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a class="link" href="assets/pdfs/art-keynote.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <section class="folio" aria-label="ART catalogue reader" data-pdf="assets/pdfs/art-keynote.pdf" tabindex="0" hidden>
+      <header class="folio-top">
+        <p class="folio-title">Catalogue reader</p>
+        <div class="folio-group">
+          <button type="button" data-layout aria-pressed="false" disabled>Two-page view</button>
+          <button type="button" data-fullscreen>Full screen</button>
+        </div>
+      </header>
+      <div class="folio-stage">
+        <button type="button" data-back aria-label="Previous page" disabled>‹</button>
+        <div class="folio-viewport">
+          <p class="folio-status" role="status" data-status>Opening catalogue…</p>
+          <div class="folio-pages" data-pages hidden></div>
+        </div>
+        <button type="button" data-forward aria-label="Next page" disabled>›</button>
+      </div>
+      <input class="folio-progress" data-progress aria-label="Catalogue page" type="range" min="1" max="36" value="1" disabled>
+      <div class="folio-tools">
+        <output class="folio-count" data-count aria-live="polite">Page 1 / 36</output>
+        <div class="folio-group" role="group" aria-label="Zoom">
+          <button type="button" data-zoom-out aria-label="Zoom out" disabled>−</button>
+          <output class="folio-zoom-value" data-zoom-value aria-live="polite">100%</output>
+          <button type="button" data-zoom-in aria-label="Zoom in" disabled>+</button>
+        </div>
+        <p class="folio-keyboard">Use ← → to turn pages</p>
+      </div>
+    </section>
+    <script type="module">
+      const reader = document.querySelector('.folio');
+      const control = name => reader.querySelector('[data-' + name + ']');
+      const viewport = reader.querySelector('.folio-viewport');
+      const pages = control('pages');
+      const status = control('status');
+      const compactScreen = matchMedia('(max-width: 690px)');
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const pdfRoot = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
+      let catalogue, requested = 1, doublePage = !compactScreen.matches, manualLayout = false, zoom = 1;
+      let revision = 0, renders = [], resizeFrame, gesture;
+
+      reader.hidden = false;
+      function pageStarts() {
+        return Array.from({ length: catalogue.numPages }, (_, i) => i + 1)
+          .filter(page => !doublePage || page === 1 || page % 2 === 0);
+      }
+
+      function updateControls(numbers) {
+        const [first, second] = numbers;
+        const range = second ? first + '–' + second : first;
+        control('count').textContent = (second ? 'Pages ' : 'Page ') + range + ' / ' + catalogue.numPages;
+        control('back').disabled = first === 1;
+        control('forward').disabled = (second ?? first) === catalogue.numPages;
+        control('layout').disabled = false;
+        control('layout').setAttribute('aria-pressed', String(doublePage));
+        control('progress').disabled = false;
+        control('progress').max = catalogue.numPages;
+        control('progress').value = requested;
+        control('progress').setAttribute('aria-valuetext', (second ? 'Pages ' : 'Page ') + range);
+        control('zoom-out').disabled = zoom === 1;
+        control('zoom-in').disabled = zoom === 2;
+        control('zoom-value').textContent = Math.round(zoom * 100) + '%';
+        reader.toggleAttribute('data-zoomed', zoom > 1);
+      }
+
+      async function draw(direction = 0) {
+        if (!catalogue) return;
+        const current = ++revision;
+        renders.forEach(task => task.cancel());
+        renders = [];
+        const first = doublePage && requested > 1 ? requested - requested % 2 : requested;
+        const numbers = doublePage && first > 1 && first < catalogue.numPages ? [first, first + 1] : [first];
+        updateControls(numbers);
+        try {
+          const documents = await Promise.all(numbers.map(number => catalogue.getPage(number)));
+          if (current !== revision) return;
+          const original = documents[0].getViewport({ scale: 1 });
+          const fit = Math.min(viewport.clientWidth / (original.width * numbers.length), viewport.clientHeight / original.height);
+          if (fit <= 0) return;
+          const cssScale = fit * zoom;
+          const pixelRatio = Math.min(devicePixelRatio || 1, 2, 2560 / (original.width * cssScale));
+          const canvases = documents.map((page, index) => {
+            const canvas = document.createElement('canvas');
+            const dimensions = page.getViewport({ scale: cssScale * pixelRatio });
+            canvas.width = Math.max(1, Math.ceil(dimensions.width));
+            canvas.height = Math.max(1, Math.ceil(dimensions.height));
+            canvas.style.width = dimensions.width / pixelRatio + 'px';
+            canvas.style.height = dimensions.height / pixelRatio + 'px';
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', 'ART catalogue, page ' + numbers[index]);
+            renders.push(page.render({ canvas, viewport: dimensions }));
+            return canvas;
+          });
+          await Promise.all(renders.map(task => task.promise));
+          if (current !== revision) return;
+          renders = [];
+          pages.getAnimations().forEach(animation => animation.cancel());
+          pages.replaceChildren(...canvases);
+          status.hidden = true;
+          pages.hidden = false;
+          viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2);
+          viewport.scrollTop = Math.max(0, (viewport.scrollHeight - viewport.clientHeight) / 2);
+          if (direction && !reduceMotion.matches) {
+            pages.animate([
+              { transformOrigin: direction > 0 ? 'left center' : 'right center', transform: 'perspective(1000px) rotateY(' + (-direction * 16) + 'deg)', opacity: .55 },
+              { transform: 'none', opacity: 1 }
+            ], { duration: 260, easing: 'ease-out' });
+          }
+        } catch {
+          if (current !== revision) return;
+          pages.hidden = true;
+          status.hidden = false;
+          status.textContent = 'This page could not be displayed. You can open the PDF above.';
+        }
+      }
+
+      function goTo(page) {
+        if (!catalogue) return;
+        const next = Math.max(1, Math.min(catalogue.numPages, page));
+        const direction = Math.sign(next - requested);
+        requested = next;
+        history.replaceState(null, '', '#page=' + requested);
+        draw(direction);
+      }
+
+      function turn(direction) {
+        if (!catalogue) return;
+        const starts = pageStarts();
+        const current = starts.findLastIndex(page => page <= requested);
+        if (starts[current + direction] !== undefined) goTo(starts[current + direction]);
+      }
+
+      function setZoom(change) {
+        zoom = Math.max(1, Math.min(2, zoom + change));
+        draw();
+      }
+
+      control('back').addEventListener('click', () => turn(-1));
+      control('forward').addEventListener('click', () => turn(1));
+      control('progress').addEventListener('input', event => goTo(Number(event.currentTarget.value)));
+      control('layout').addEventListener('click', () => {
+        manualLayout = true;
+        doublePage = !doublePage;
+        draw();
+      });
+      control('zoom-out').addEventListener('click', () => setZoom(-.25));
+      control('zoom-in').addEventListener('click', () => setZoom(.25));
+      control('fullscreen').addEventListener('click', async () => {
+        if (document.fullscreenElement === reader) await document.exitFullscreen();
+        else if (reader.classList.contains('folio-expanded')) reader.classList.remove('folio-expanded');
+        else {
+          try {
+            if (!reader.requestFullscreen) throw new Error('Full screen unavailable');
+            await reader.requestFullscreen();
+          } catch {
+            reader.classList.add('folio-expanded');
+          }
+        }
+        syncFullScreen();
+      });
+
+      function syncFullScreen() {
+        const expanded = document.fullscreenElement === reader || reader.classList.contains('folio-expanded');
+        control('fullscreen').textContent = expanded ? 'Exit full screen' : 'Full screen';
+      }
+      document.addEventListener('fullscreenchange', syncFullScreen);
+      reader.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && reader.classList.contains('folio-expanded')) {
+          reader.classList.remove('folio-expanded');
+          syncFullScreen();
+        }
+        if (event.target === control('progress') || event.altKey || event.ctrlKey || event.metaKey || !catalogue) return;
+        const actions = { ArrowLeft: () => turn(-1), ArrowRight: () => turn(1), Home: () => goTo(1), End: () => goTo(catalogue.numPages) };
+        if (Object.hasOwn(actions, event.key)) {
+          event.preventDefault();
+          actions[event.key]();
+        }
+      });
+      viewport.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' && event.isPrimary && zoom === 1) gesture = { x: event.clientX, y: event.clientY };
+      });
+      viewport.addEventListener('pointercancel', () => { gesture = undefined; });
+      viewport.addEventListener('pointerup', event => {
+        if (!gesture) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        gesture = undefined;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
+      });
+      compactScreen.addEventListener('change', event => {
+        if (!manualLayout) doublePage = !event.matches;
+      });
+      new ResizeObserver(() => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => draw());
+      }).observe(viewport);
+
+      function linkedPage() {
+        return Number(new URLSearchParams(location.hash.slice(1)).get('page')) || 1;
+      }
+      window.addEventListener('hashchange', () => goTo(linkedPage()));
+
+      try {
+        const pdfjs = await import(pdfRoot + 'legacy/build/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = pdfRoot + 'legacy/build/pdf.worker.min.mjs';
+        catalogue = await pdfjs.getDocument({
+          url: reader.dataset.pdf, cMapUrl: pdfRoot + 'cmaps/', cMapPacked: true,
+          standardFontDataUrl: pdfRoot + 'standard_fonts/', wasmUrl: pdfRoot + 'wasm/'
+        }).promise;
+        requested = Math.max(1, Math.min(catalogue.numPages, Math.trunc(linkedPage())));
+        draw();
+      } catch {
+        status.textContent = 'The catalogue reader could not load. Open or download the PDF above.';
+      }
+    </script>
   </main>
   <div class="wrap">
     <footer>
