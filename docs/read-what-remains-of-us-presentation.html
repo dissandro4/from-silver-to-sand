@@ -6,6 +6,8 @@
   <meta name="description" content="Dissandro Santos · 23 pages">
   <title>What Remains of Us · From Silver to Sand</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/folio.css">
+  <script type="module" src="assets/folio.js"></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -22,8 +24,35 @@
     </div>
   </header>
   <main class="wrap" id="main">
-    <header class="page-head pdf-head"><p class="index-label">Project presentation</p><h1>What Remains of Us</h1><p class="subtitle">Dissandro Santos · 23 pages</p><a class="back" href="pdfs.html">← All PDFs</a></header><div class="actions"><a class="action" href="assets/pdfs/what-remains-of-us-presentation.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a class="link" href="assets/pdfs/what-remains-of-us-presentation.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
-        <iframe class="reader" loading="lazy" src="assets/pdfs/what-remains-of-us-presentation.pdf" title="What Remains of Us PDF"></iframe>
+    <div class="folio-intro"><header class="page-head pdf-head"><p class="index-label">Project presentation</p><h1>What Remains of Us</h1><p class="subtitle">Dissandro Santos · 23 pages</p><a class="back" href="pdfs.html">← All PDFs</a></header><div class="actions"><a class="action" href="assets/pdfs/what-remains-of-us-presentation.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a><a class="link" href="assets/pdfs/what-remains-of-us-presentation.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div></div>
+<section class="folio" aria-label="What Remains of Us reader" data-title="What Remains of Us" data-pdf="assets/pdfs/what-remains-of-us-presentation.pdf" data-layout="single" tabindex="0" hidden>
+  <header class="folio-top">
+    <p class="folio-title">Catalogue reader</p>
+    <div class="folio-group">
+      <button type="button" data-layout aria-pressed="false" disabled>Two-page view</button>
+      <button type="button" data-fullscreen>Full screen</button>
+    </div>
+  </header>
+  <div class="folio-stage">
+    <button type="button" data-back aria-label="Previous page" disabled>‹</button>
+    <div class="folio-viewport">
+      <p class="folio-status" role="status" data-status>Opening catalogue…</p>
+      <div class="folio-pages" data-pages hidden></div>
+    </div>
+    <button type="button" data-forward aria-label="Next page" disabled>›</button>
+  </div>
+  <input class="folio-progress" data-progress aria-label="Catalogue page" type="range" min="1" max="23" value="1" disabled>
+  <div class="folio-tools">
+    <output class="folio-count" data-count aria-live="polite">Page 1 / 23</output>
+    <div class="folio-group" role="group" aria-label="Zoom">
+      <button type="button" data-zoom-out aria-label="Zoom out" disabled>−</button>
+      <output class="folio-zoom-value" data-zoom-value aria-live="polite">100%</output>
+      <button type="button" data-zoom-in aria-label="Zoom in" disabled>+</button>
+    </div>
+    <p class="folio-keyboard">Use ← → to turn pages</p>
+  </div>
+</section>
+
   </main>
   <div class="wrap">
     <footer>
